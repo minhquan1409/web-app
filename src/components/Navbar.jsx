@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Navbar() {
   const [openMenu, setOpenMenu] = useState(false);
-  const menuRef = useRef(null); // ref để xác định vùng dropdown + avatar
+  const menuRef = useRef(null);
+  const navigate = useNavigate();
 
-  // Đóng dropdown khi click ra ngoài
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -20,7 +21,7 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 bg-white shadow-md">
       {/* Logo */}
       <div className="flex items-center space-x-3">
-        <img src="/favicon.svg" alt="logo" className="w-8 h-8" />
+        <img src="/logo.svg" alt="logo" className="w-8 h-8" />
         <a
           href="/"
           className="font-inter font-bold text-lg text-black hover:text-blue-600 transition"
@@ -72,43 +73,46 @@ export default function Navbar() {
 
           {openMenu && (
             <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg overflow-hidden border border-gray-100 animate-fadeIn">
-              <a
-                href="#"
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+              <button
+                onClick={() => navigate("/account")}
+                className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-gray-100"
               >
                 Tài khoản của tôi
-              </a>
-              <a
-                href="#"
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+              </button>
+              <button
+                onClick={() => navigate("/my-courses")}
+                className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-gray-100"
               >
                 Khóa học của tôi
-              </a>
-              <a
-                href="#"
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+              </button>
+              <button
+                onClick={() => navigate("/Booking")}
+                className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-gray-100"
               >
                 Lịch đặt
-              </a>
-              <a
-                href="#"
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+              </button>
+              <button
+                onClick={() => navigate("/assignments")}
+                className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-gray-100"
               >
                 Bài tập của tôi
-              </a>
-              <a
-                href="#"
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+              </button>
+              <button
+                onClick={() => navigate("/settings")}
+                className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-gray-100"
               >
                 Cài đặt
-              </a>
+              </button>
               <hr />
-              <a
-                href="#"
-                className="block px-4 py-2 text-red-500 hover:bg-gray-100 font-medium"
+              <button
+                onClick={() => {
+                  // thêm logic đăng xuất nếu cần
+                  console.log("Đăng xuất");
+                }}
+                className="w-full text-left block px-4 py-2 text-red-500 hover:bg-gray-100 font-medium"
               >
                 Đăng xuất
-              </a>
+              </button>
             </div>
           )}
         </div>
